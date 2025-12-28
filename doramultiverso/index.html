@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>¿ERES GAY? - TEST RANCIO DEFINITIVO</title>
+    <style>
+        /* MISMO CSS DE ANTES */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #000; color: #fff; font-family: 'Comic Sans MS', 'Arial', sans-serif; overflow: hidden; height: 100vh; }
+        
+        #fondo {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, #ff0000, #ff7700, #ffff00, #00ff00, #0000ff, #8a2be2, #ff00ff);
+            opacity: 0.3; z-index: -1;
+        }
+        
+        .popup {
+            position: absolute; background: #ffff00; color: #000; border: 8px solid #ff00ff;
+            padding: 25px; width: 450px; z-index: 1000; box-shadow: 15px 15px 0 #000;
+            font-family: 'Comic Sans MS', cursive;
+        }
+        
+        .popup-header {
+            background: linear-gradient(90deg, #ff0000, #0000ff); color: white;
+            padding: 15px; margin: -25px -25px 20px -25px; font-weight: bold;
+            font-size: 24px; text-align: center; text-transform: uppercase;
+        }
+        
+        .popup-content { font-size: 20px; margin-bottom: 25px; line-height: 1.4; }
+        .popup-buttons { display: flex; gap: 15px; justify-content: center; }
+        
+        .popup-btn {
+            padding: 12px 35px; font-size: 18px; border: 3px solid #000; cursor: pointer;
+            font-weight: bold; transition: all 0.2s;
+        }
+        
+        .btn-si { background: #00ff00; color: #000; }
+        .btn-no { background: #ff0000; color: #fff; }
+        
+        .close-btn {
+            position: absolute; top: 5px; right: 5px; background: #000; color: #fff;
+            border: 2px solid #fff; width: 25px; height: 25px; cursor: pointer; font-weight: bold;
+        }
+        
+        #contador {
+            position: fixed; top: 10px; right: 10px; background: #ff00ff; color: white;
+            padding: 15px; font-size: 28px; font-weight: bold; z-index: 9999;
+            border: 3px solid #00ffff; box-shadow: 5px 5px 0 #000;
+        }
+        
+        #final {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(45deg, #ff0000, #ff0000 10px, #0000ff 10px, #0000ff 20px);
+            color: white; display: none; justify-content: center; align-items: center;
+            font-size: 60px; text-align: center; z-index: 99999; flex-direction: column;
+            text-shadow: 5px 5px 0 #000;
+        }
+        
+        #btn-inicio {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: #ff0000; color: white; padding: 30px 60px; font-size: 40px;
+            border: 5px solid #ffff00; cursor: pointer; z-index: 10000; box-shadow: 10px 10px 0 #000;
+            animation: parpadeo 0.5s infinite alternate;
+        }
+        
+        @keyframes parpadeo { from { background: #ff0000; } to { background: #0000ff; } }
+        @keyframes temblor { 0%,50%{transform:translate(0,0)rotate(0)}25%{transform:translate(-5px,5px)rotate(-2deg)}75%{transform:translate(5px,-5px)rotate(1deg)} }
+        .temblor { animation: temblor 0.1s infinite; }
+        @keyframes explosion { 0%{transform:scale(1);opacity:1}100%{transform:scale(5);opacity:0} }
+        .explosion { animation: explosion 0.2s forwards; }
+        
+        .emoji { position: absolute; font-size: 30px; z-index: 500; animation: caer 5s linear forwards; }
+        @keyframes caer { to { transform: translateY(100vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <!-- FONDO -->
+    <div id="fondo"></div>
+    
+    <!-- BOTÓN DE INICIO -->
+    <button id="btn-inicio" onclick="empezarJuego()">
+        🏳️‍🌈 CLIC AQUÍ SI ERES GAY 🏳️‍🌈
+    </button>
+    
+    <!-- CONTADOR -->
+    <div id="contador">POP-UPS: 0</div>
+    
+    <!-- MENSAJE FINAL -->
+    <div id="final">
+        <div style="font-size: 100px; margin-bottom: 30px;">🏳️‍🌈🏳️‍🌈🏳️‍🌈</div>
+        <div>¡FELICIDADES!</div>
+        <div style="font-size: 40px; margin-top: 20px;">ERES OFICIALMENTE GAY</div>
+        <div style="font-size: 24px; margin-top: 30px;">(y además te gusta el pollo... y la polla)</div>
+        <button onclick="location.reload()" style="margin-top: 50px; padding: 20px 40px; font-size: 30px; background: #ff00ff; color: white; border: none;">
+            REINTENTAR (IMPOSIBLE, ERES GAY PARA SIEMPRE)
+        </button>
+    </div>
+
+    <script>
+        // ==================== SONIDOS RANCIOS DE PEDOS, TRAGAPERRAS Y CHARCA ====================
+        const SONIDOS_RANCIOS = {
+            // Sonidos de pedos (varios tipos)
+            pedo1: 'https://www.soundjay.com/human/fart-01.mp3',
+            pedo2: 'https://www.soundjay.com/human/fart-02.mp3',
+            pedo3: 'https://www.soundjay.com/human/fart-03.mp3',
+            pedoWet: 'https://www.soundjay.com/human/fart-06.mp3',
+            
+            // Sonidos de tragaperras/casino
+            tragaperras1: 'https://www.soundjay.com/buttons/slot-machine-01.mp3',
+            tragaperras2: 'https://www.soundjay.com/buttons/slot-machine-02.mp3',
+            tragaperrasGana: 'https://www.soundjay.com/buttons/slot-machine-win-01.mp3',
+            tragaperrasJackpot: 'https://www.soundjay.com/buttons/jackpot-01.mp3',
+            
+            // Sonidos de charca/agua
+            charca1: 'https://www.soundjay.com/water/bubbles-1.mp3',
+            charca2: 'https://www.soundjay.com/water/bubbles-2.mp3',
+            charca3: 'https://www.soundjay.com/water/bubbles-3.mp3',
+            aguaSucio: 'https://www.soundjay.com/water/water-drop-1.mp3',
+            
+            // Otros sonidos rancios
+            risaMala: 'https://www.soundjay.com/human/evil-laughter-1.mp3',
+            risaNiño: 'https://www.soundjay.com/human/child-laugh-1.mp3',
+            llanto: 'https://www.soundjay.com/human/baby-crying-01.mp3',
+            errorWindows: 'https://www.soundjay.com/buttons/beep-07.mp3',
+            clickRaro: 'https://www.soundjay.com/buttons/button-37.mp3',
+            
+            // Música rancia
+            musicaCircus: 'https://www.soundjay.com/misc/sounds/circus-music-1.mp3',
+            musicaTriste: 'https://www.soundjay.com/misc/sounds/sad-trombone-01.mp3',
+            musicaEpic: 'https://www.soundjay.com/misc/sounds/epic-orchestra-01.mp3'
+        };
+        
+        // ==================== CONFIGURACIÓN ====================
+        let popupCount = 0;
+        let popupId = 0;
+        let audioDesbloqueado = false;
+        let juegoIniciado = false;
+        let musicaFondoActiva = false;
+        
+        // ==================== LISTA DE POP-UPS RANCIOS ====================
+        const popups = [
+            {
+                titulo: "⚠️ ALERTA URGENTE ⚠️",
+                mensaje: "TU NAVEGADOR HA DETECTADO TENDENCIAS GAYS. ¿ERES GAY? (RESPONDE CON SINCERIDAD)",
+                opciones: ["SÍ, SOY GAY", "NO, NO LO SOY"],
+                sonido: 'pedo1'
+            },
+            {
+                titulo: "¿PREFIERES POLLA O POLLO?",
+                mensaje: "ESTA PREGUNTA DEFINE TU SEXUALIDAD. ELIGE BIEN (PERO DA IGUAL, ERES GAY IGUAL)",
+                opciones: ["🍆 POLLA (GAY)", "🍗 POLLO (TAMBIÉN GAY)"],
+                sonido: 'pedoWet'
+            },
+            {
+                titulo: "¡HAS GANADO UN IPHONE 69!",
+                mensaje: "FELICIDADES MARICÓN, HAS GANADO UN IPHONE 69 GAY EDITION. CLICK PARA RECLAMAR (ES MENTIRA)",
+                opciones: ["RECLAMAR", "NO RECLAMAR (IGUAL TE LO ENVIAMOS)"],
+                sonido: 'tragaperrasGana'
+            },
+            {
+                titulo: "TU MADRE SABE QUE ERES GAY",
+                mensaje: "LE ACABAMOS DE ENVIAR UN MENSAJE: 'MAMÁ, SOY GAY Y ME GUSTA DORAEMON'. ¿CONFIRMAR?",
+                opciones: ["CONFIRMAR", "ENVIAR 10 VECES MÁS"],
+                sonido: 'risaMala'
+            },
+            {
+                titulo: "¿TE GUSTA EL PENE?",
+                mensaje: "RESPONDE CON LA MANO EN EL CORAZÓN (Y EN LA POLLA): ¿TE GUSTA EL PENE?",
+                opciones: ["SÍ, ME GUSTA", "NO, LO ODIO (MENTIROSO)"],
+                sonido: 'charca1'
+            },
+            {
+                titulo: "VIRUS DETECTADO: 'GAY.EXE'",
+                mensaje: "TU PC TIENE UN VIRUS QUE TE HACE GAY. ¿ELIMINAR? (NO SE PUEDE, YA ERES GAY)",
+                opciones: ["ELIMINAR VIRUS", "INSTALAR MÁS VIRUS GAY"],
+                sonido: 'errorWindows'
+            },
+            {
+                titulo: "TU NOVIA IMAGINARIA",
+                mensaje: "ACABAMOS DE HABLAR CON TU NOVIA IMAGINARIA. TE DEJA PORQUE ERES GAY. ¿HABLAR CON ELLA?",
+                opciones: ["HABLAR (NO EXISTE)", "BUSCAR NOVIO"],
+                sonido: 'musicaTriste'
+            },
+            {
+                titulo: "DESCARGANDO GAYDAD...",
+                mensaje: "DESCARGANDO 'PAQUETE_GAY_COMPLETO_2024.exe'... 69% COMPLETADO. ¿CANCELAR?",
+                opciones: ["CANCELAR (NO FUNCIONA)", "ACELERAR DESCARGA"],
+                sonido: 'tragaperras1'
+            },
+            {
+                titulo: "TU PADRE ESTÁ DECEPCIONADO",
+                mensaje: "TU PADRE ACABA DE VER TU HISTORIAL DE BÚSQUEDAS. ESTÁ LLORANDO. ¿QUÉ HACES?",
+                opciones: ["ABRAZARLE", "SALIR DEL ARMARIO OFICIALMENTE"],
+                sonido: 'llanto'
+            },
+            {
+                titulo: "¡OFERTA EXCLUSIVA!",
+                mensaje: "POR SER GAY, TIENES UN 100% DE DESCUENTO EN LUBRICANTE. ¿APROVECHAR OFERTA?",
+                opciones: ["SÍ, QUIERO LUBRICANTE", "NO, PREFIERO EN SECO (AY)"],
+                sonido: 'charca2'
+            },
+            {
+                titulo: "¿HAS BESADO A UN TÍO?",
+                mensaje: "EN SERIO, SIN MENTIRAS. ¿HAS BESADO A UN TÍO? (AUNQUE SEA DE BROMA)",
+                opciones: ["SÍ, Y ME GUSTÓ", "NO, PERO QUIERO PROBAR"],
+                sonido: 'pedo2'
+            },
+            {
+                titulo: "TEST DE ORIENTACIÓN",
+                mensaje: "PREGUNTA FINAL: SI VES A DOS TÍOS DÁNDOSE, ¿TE QUEDAS MIRANDO?",
+                opciones: ["SÍ, CON INTERÉS", "NO, MIRO PARA OTRO LADO (MENTIRA)"],
+                sonido: 'tragaperrasJackpot'
+            }
+        ];
+        
+        // ==================== FUNCIÓN PARA REPRODUCIR SONIDOS RANCIOS ====================
+        function playSound(tipo, sonidoEspecifico = null) {
+            if (!audioDesbloqueado) return;
+            
+            try {
+                const audio = new Audio();
+                
+                if (sonidoEspecifico && SONIDOS_RANCIOS[sonidoEspecifico]) {
+                    audio.src = SONIDOS_RANCIOS[sonidoEspecifico];
+                } else if (SONIDOS_RANCIOS[tipo]) {
+                    audio.src = SONIDOS_RANCIOS[tipo];
+                } else {
+                    // Si no existe, elegir aleatorio de alguna categoría
+                    const sonidosCategoria = Object.keys(SONIDOS_RANCIOS).filter(
+                        key => key.includes(tipo) || 
+                               (tipo === 'pedo' && key.includes('pedo')) ||
+                               (tipo === 'tragaperras' && key.includes('tragaperras')) ||
+                               (tipo === 'charca' && key.includes('charca'))
+                    );
+                    
+                    if (sonidosCategoria.length > 0) {
+                        const sonidoRandom = sonidosCategoria[Math.floor(Math.random() * sonidosCategoria.length)];
+                        audio.src = SONIDOS_RANCIOS[sonidoRandom];
+                    } else {
+                        // Sonido por defecto
+                        audio.src = SONIDOS_RANCIOS.pedo1;
+                    }
+                }
+                
+                audio.volume = Math.random() * 0.4 + 0.3; // Volumen entre 0.3 y 0.7
+                audio.playbackRate = Math.random() * 0.5 + 0.8; // Velocidad aleatoria
+                
+                audio.play().catch(e => {
+                    console.log("No se pudo reproducir sonido rancio:", tipo);
+                });
+                
+                return audio;
+            } catch (e) {
+                console.log("Error con sonido:", e);
+                return null;
+            }
+        }
+        
+        // ==================== DESBLOQUEAR AUDIO ====================
+        function desbloquearAudio() {
+            if (audioDesbloqueado) return;
+            
+            console.log("🔊 Intentando desbloquear audio rancio...");
+            
+            // Usar un sonido de pedo para desbloquear (más divertido)
+            const audio = new Audio(SONIDOS_RANCIOS.pedo1);
+            audio.volume = 0.01;
+            
+            audio.play().then(() => {
+                audioDesbloqueado = true;
+                console.log("✅ Audio rancio desbloqueado con un pedo");
+                playSound('clickRaro');
+                
+                // Reproducir sonido de tragaperras de fondo suave
+                if (!musicaFondoActiva) {
+                    musicaFondoActiva = true;
+                    const musicaFondo = playSound('tragaperras1');
+                    if (musicaFondo) {
+                        musicaFondo.loop = true;
+                        musicaFondo.volume = 0.1;
+                    }
+                }
+            }).catch(e => {
+                console.log("❌ Fallo con audio, continuamos sin sonido rancio");
+            });
+        }
+        
+        // ==================== FUNCIONES DE POP-UPS ====================
+        function empezarJuego() {
+            juegoIniciado = true;
+            document.getElementById('btn-inicio').style.display = 'none';
+            
+            // Desbloquear audio con sonido de pedo
+            desbloquearAudio();
+            
+            // Sonido de tragaperras al empezar
+            setTimeout(() => {
+                playSound('tragaperrasGana');
+            }, 300);
+            
+            // Crear primer pop-up
+            setTimeout(() => {
+                crearPopup();
+            }, 500);
+            
+            // Crear pop-ups automáticos
+            setInterval(() => {
+                if (juegoIniciado && popupCount < 50) {
+                    crearPopup();
+                }
+            }, 8000);
+            
+            // Lluvia de emojis
+            setInterval(crearEmoji, 300);
+            
+            // Sonidos aleatorios de charca cada cierto tiempo
+            setInterval(() => {
+                if (juegoIniciado && audioDesbloqueado) {
+                    if (Math.random() > 0.7) {
+                        playSound('charca');
+                    }
+                }
+            }, 4000);
+        }
+        
+        function crearPopup(tipo = 'normal', x = null, y = null) {
+            popupCount++;
+            popupId++;
+            
+            // Actualizar contador
+            document.getElementById('contador').textContent = `POP-UPS: ${popupCount}`;
+            document.getElementById('contador').style.background = `hsl(${popupCount * 10}, 100%, 50%)`;
+            
+            // Elegir popup
+            let popupData;
+            if (tipo === 'especial') {
+                popupData = {
+                    titulo: "💀 VIRUS ACTIVADO 💀",
+                    mensaje: "HAS ACTIVADO EL VIRUS GAY DEFINITIVO. NO HAY VUELTA ATRÁS.",
+                    opciones: ["ACEPTAR DESTINO", "LLORAR (IGUAL ERES GAY)"],
+                    sonido: 'pedoWet'
+                };
+            } else {
+                popupData = popups[Math.floor(Math.random() * popups.length)];
+            }
+            
+            // Posición aleatoria
+            if (x === null) x = Math.random() * (window.innerWidth - 500);
+            if (y === null) y = Math.random() * (window.innerHeight - 350);
+            
+            // Crear elemento
+            const popup = document.createElement('div');
+            popup.className = 'popup';
+            popup.id = `popup-${popupId}`;
+            popup.style.left = `${x}px`;
+            popup.style.top = `${y}px`;
+            
+            // Contenido
+            popup.innerHTML = `
+                <div class="popup-header">${popupData.titulo}</div>
+                <button class="close-btn" onclick="cerrarPopup(${popupId})">X</button>
+                <div class="popup-content">${popupData.mensaje}</div>
+                <div class="popup-buttons">
+                    <button class="popup-btn btn-si" onclick="opcionSeleccionada('si', ${popupId}, '${popupData.sonido}')">${popupData.opciones[0]}</button>
+                    <button class="popup-btn btn-no" onclick="opcionSeleccionada('no', ${popupId}, '${popupData.sonido}')">${popupData.opciones[1]}</button>
+                </div>
+            `;
+            
+            // Añadir al body
+            document.body.appendChild(popup);
+            
+            // Efecto de aparición
+            popup.style.opacity = '0';
+            popup.style.transform = 'scale(0.3) rotate(-30deg)';
+            setTimeout(() => {
+                popup.style.transition = 'all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                popup.style.opacity = '1';
+                popup.style.transform = 'scale(1) rotate(0deg)';
+            }, 10);
+            
+            // Sonido del popup
+            playSound(null, popupData.sonido);
+            
+            // Efectos especiales con muchos popups
+            if (popupCount > 10) {
+                document.body.classList.add('temblor');
+                // Sonido de tragaperras acelerado
+                const audio = playSound('tragaperras2');
+                if (audio) audio.playbackRate = 1.5;
+            }
+            
+            if (popupCount > 25) {
+                // Cambiar fondo a arcoíris
+                document.getElementById('fondo').style.background = 
+                    'linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet)';
+                
+                // Sonido de jackpot
+                if (popupCount === 26) {
+                    playSound('tragaperrasJackpot');
+                }
+            }
+            
+            if (popupCount > 40) {
+                mostrarFinal();
+            }
+            
+            return popupId;
+        }
+        
+        function cerrarPopup(id) {
+            // JAJA, NO SE PUEDE CERRAR - con sonido de pedo húmedo
+            const pedoAudio = playSound('pedoWet');
+            if (pedoAudio) pedoAudio.volume = 0.8;
+            
+            // Eliminar este popup
+            const popup = document.getElementById(`popup-${id}`);
+            if (popup) {
+                popup.classList.add('explosion');
+                setTimeout(() => popup.remove(), 500);
+            }
+            
+            // Crear 3 popups nuevos en su lugar
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    crearPopup('especial');
+                    // Sonido de burbujas para cada nuevo popup
+                    playSound('charca3');
+                }, i * 300);
+            }
+        }
+        
+        function opcionSeleccionada(opcion, id, sonido) {
+            // Sonido según la opción
+            if (opcion === 'si') {
+                playSound('tragaperrasGana');
+                // Sonido extra de pedo
+                setTimeout(() => playSound('pedo1'), 200);
+            } else {
+                playSound('llanto');
+                // Sonido de agua sucia
+                setTimeout(() => playSound('aguaSucio'), 300);
+            }
+            
+            // Eliminar popup
+            const popup = document.getElementById(`popup-${id}`);
+            if (popup) {
+                popup.style.transition = 'all 0.3s';
+                popup.style.opacity = '0';
+                popup.style.transform = 'scale(0) rotate(180deg)';
+                setTimeout(() => popup.remove(), 300);
+            }
+            
+            // Crear más popups con sonidos de tragaperras
+            for (let i = 0; i < 2; i++) {
+                setTimeout(() => {
+                    crearPopup();
+                    if (i === 0) playSound('tragaperras1');
+                }, i * 200);
+            }
+            
+            // Si eligió SÍ a ser gay, efectos especiales
+            if (opcion === 'si') {
+                // Crear lluvia de emojis gays con sonidos de burbujas
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        crearEmoji('🏳️‍🌈');
+                        if (i % 3 === 0) playSound('charca1');
+                    }, i * 100);
+                }
+                
+                // Risilla malvada
+                setTimeout(() => playSound('risaNiño'), 500);
+            }
+        }
+        
+        function crearEmoji(emoji = null) {
+            if (!juegoIniciado) return;
+            
+            const emojis = ['🍆', '🍑', '🏳️‍🌈', '👬', '👨‍❤️‍👨', '💦', '🎪', '🤡', '💩', '🔥'];
+            const emojiElem = document.createElement('div');
+            emojiElem.className = 'emoji';
+            emojiElem.textContent = emoji || emojis[Math.floor(Math.random() * emojis.length)];
+            emojiElem.style.left = `${Math.random() * 100}vw`;
+            emojiElem.style.fontSize = `${20 + Math.random() * 40}px`;
+            
+            document.body.appendChild(emojiElem);
+            
+            // Cada cierto tiempo, sonido de burbuja cuando caen emojis
+            if (Math.random() > 0.7 && audioDesbloqueado) {
+                setTimeout(() => {
+                    playSound('charca2');
+                }, Math.random() * 1000);
+            }
+            
+            // Eliminar después de animación
+            setTimeout(() => {
+                emojiElem.remove();
+            }, 5000);
+        }
+        
+        function mostrarFinal() {
+            juegoIniciado = false;
+            document.getElementById('final').style.display = 'flex';
+            document.body.classList.add('temblor');
+            
+            // Gran jackpot final
+            playSound('tragaperrasJackpot');
+            
+            // Música épica gay
+            setTimeout(() => {
+                const audioEpic = playSound('musicaEpic');
+                if (audioEpic) {
+                    audioEpic.volume = 0.5;
+                    audioEpic.loop = true;
+                }
+            }, 1000);
+            
+            // Sonido de pedo épico
+            setTimeout(() => {
+                const pedoFinal = playSound('pedo3');
+                if (pedoFinal) pedoFinal.volume = 0.7;
+            }, 500);
+            
+            // Lluvia de emojis intensa con sonidos de charca
+            const intervalo = setInterval(() => {
+                for (let i = 0; i < 5; i++) {
+                    crearEmoji('🏳️‍🌈');
+                }
+                // Sonido de burbujas cada 3 frames
+                if (Math.random() > 0.5) {
+                    playSound('charca');
+                }
+            }, 100);
+            
+            // Parar después de 30 segundos
+            setTimeout(() => {
+                clearInterval(intervalo);
+            }, 30000);
+        }
+        
+        // ==================== INICIAR ====================
+        window.onload = function() {
+            console.log("🎮 ¡PREPÁRATE PARA EL TEST GAY DEFINITIVO CON SONIDOS RANCIOS!");
+            
+            // Intentar desbloquear audio en cualquier clic
+            document.addEventListener('click', function desbloquear() {
+                desbloquearAudio();
+                document.removeEventListener('click', desbloquear);
+            });
+            
+            // Pop-up automático después de 5 segundos (por si no hacen clic)
+            setTimeout(() => {
+                if (!juegoIniciado) {
+                    document.getElementById('btn-inicio').style.animation = 'none';
+                    document.getElementById('btn-inicio').style.background = '#00ff00';
+                    document.getElementById('btn-inicio').innerHTML = '⚠️ ¡CLIC AQUÍ O SERÁS GAY IGUAL! ⚠️';
+                    // Sonido de error si no han hecho clic
+                    playSound('errorWindows');
+                }
+            }, 5000);
+        };
+    </script>
+</body>
+</html>
